@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Titanic Survival Predictor</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 450px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        input, select, button {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button {
+            background: #263b50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .result {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Titanic Survival Predictor</h2>
+    <p>Enter passenger details to predict survival.</p>
+
+    <form method="POST">
+
+        <select name="Pclass" required>
+            <option value="">Passenger Class</option>
+            <option value="1">First Class</option>
+            <option value="2">Second Class</option>
+            <option value="3">Third Class</option>
+        </select>
+
+        <select name="Sex" required>
+            <option value="">Gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+        </select>
+
+        <input type="number" name="Age" placeholder="Age" min="0" step="any" required>
+
+        <input type="number" name="SibSp" placeholder="Siblings/Spouses aboard" min="0" required>
+
+        <input type="number" name="Parch" placeholder="Parents/Children aboard" min="0" required>
+
+        <input type="number" name="Fare" placeholder="Ticket Fare" min="0" step="any" required>
+
+        <select name="Embarked" required>
+            <option value="">Port of Embarkation</option>
+            <option value="S">Southampton</option>
+            <option value="C">Cherbourg</option>
+            <option value="Q">Queenstown</option>
+        </select>
+
+        <button type="submit">Predict Survival</button>
+
+    </form>
+
+    {% if prediction %}
+        <p class="result">Prediction: {{ prediction }}</p>
+    {% endif %}
+
+    {% if error %}
+        <p class="result">{{ error }}</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
